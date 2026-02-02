@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->foreignId('assigned_to')->constrained('users')->onDelete('cascade'); // employee
+            $table->foreignId('created_by')->constrained('users')->onDelete('cascade'); // admin/supervisor
+            $table->enum('status', ['pending', 'in_progress', 'completed'])->default('pending');
+            $table->date('deadline');
             $table->timestamps();
         });
     }

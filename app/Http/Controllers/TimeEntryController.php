@@ -16,7 +16,7 @@ class TimeEntryController extends Controller
                     ->whereDate('created_at', now()->toDateString())
                     ->latest()
                     ->first();
-        return response()->json(['success' => true, 'entry' => $entries]);
+        return response()->json(['success' => true, 'data' => $entries]);
     }
 
     public function userTimeEntries () {
@@ -63,6 +63,6 @@ class TimeEntryController extends Controller
             'clock_out' => now(),
         ]);
 
-        return response()->json(['success' => true, 'entry' => $lastEntry]);
+        return response()->json(['success' => true, 'data' => $lastEntry]);
     }
 }
