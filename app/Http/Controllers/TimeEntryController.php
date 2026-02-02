@@ -26,6 +26,13 @@ class TimeEntryController extends Controller
         return response()->json(['success' => true, 'data' => $entries]);
     }
 
+    public function allUserTimeEntries () {
+         $user = Auth::user();
+        
+        $entries = TimeEntry::whereDate('created_at', now()->toDateString())->get();
+        return response()->json(['success' => true, 'data' => $entries]);
+    }
+
 
     public function clockIn (Request $request) {
         $user = Auth::user();
